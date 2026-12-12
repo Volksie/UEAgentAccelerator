@@ -7,7 +7,7 @@ So the question isn't "how often should I regenerate", it's "how would I find ou
 ## One command
 
 ```powershell
-.\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+.\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 Build, then the compile database, then the dump, then a check that the artefacts are internally consistent. `-Preset Artefacts` regenerates the dump without rebuilding, `-Preset Layer1` does the compile database alone, and `-DryRun` prints every command it would run without running any of it.
@@ -36,7 +36,7 @@ Four things can have moved, and they need different amounts of work:
 If you are not sure which of those happened, the answer is one command:
 
 ```powershell
-.\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+.\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 On a tree whose facts are in *.claude/agent-memory-stack.json* (*00-getting-started.md*, step 8), pass that instead of the paths and every project in it is refreshed:

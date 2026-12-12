@@ -111,6 +111,40 @@ function Find-EditorTarget {
     return $null
 }
 
+function Use-EngineDotNet {
+    <#
+    .SYNOPSIS
+        Points this process, and the UnrealBuildTool it starts, at the engine's own .NET. Returns the
+        folder used, or $null when the engine bundles none.
+
+    .DESCRIPTION
+        UnrealBuildTool.exe is a .NET apphost with rollForward set to LatestMajor, so launched directly
+        it runs on the newest .NET installed on the machine rather than the one the engine ships. The
+        batch files (Build.bat, GenerateProjectFiles.bat) set up the bundled one, so the two disagree
+        as soon as a newer major version is installed. The direct run then recompiles the cached rules
+        assembly against the newer runtime, and the next project generation fails to load it with
+        "Could not load file or assembly 'System.Linq, Version=11.0.0.0'", reported against whichever
+        plugin's rules load first, long after the run that caused it. Measured on UE 5.9, whose bundled
+        .NET is 10, on a machine with .NET 11 installed.
+
+        DOTNET_ROOT is inherited by child processes, so calling this once before Start-Process covers
+        the run. The highest bundled version wins, in case an engine ships more than one.
+    #>
+    param([Parameter(Mandatory)] [string] $EnginePath)
+
+    $root = Join-Path $EnginePath 'Engine\Binaries\ThirdParty\DotNet'
+    $best = Get-ChildItem $root -Directory -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path (Join-Path $_.FullName 'win-x64\dotnet.exe') } |
+        Sort-Object { $v = $null; if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]'0.0' } } -Descending |
+        Select-Object -First 1
+    if (-not $best) { return $null }
+
+    $dir = Join-Path $best.FullName 'win-x64'
+    $env:DOTNET_ROOT = $dir
+    $env:DOTNET_MULTILEVEL_LOOKUP = '0'
+    return $dir
+}
+
 # Keyed by directory, because which server and client you get depends on where you ask from.
 $script:P4Probe = @{}
 

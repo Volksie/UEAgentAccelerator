@@ -25,6 +25,11 @@
 // Enable with -AgentMemoryApi on the UHT command line, or [UnrealHeaderTool] AgentMemoryApi=true.
 // Options = None, so it never runs as part of an ordinary build unless asked for.
 //
+// There is no *.ubtplugin.csproj beside this file yet, so nothing compiles it today. Whoever adds
+// one on UE 5.9 or later: the engine root's Directory.Packages.props pins every NuGet package
+// centrally, so a PackageReference that gives its own Version fails the build with NU1008. Leave
+// the Version off and take the engine's.
+//
 // What this tier CANNOT produce, and must not pretend to: COND_* replication conditions. They live
 // in GetLifetimeReplicatedProps at runtime and appear in no header. UHT sees Replicated and
 // ReplicatedUsing only. rep_condition stays null here and is written by the runtime commandlet -

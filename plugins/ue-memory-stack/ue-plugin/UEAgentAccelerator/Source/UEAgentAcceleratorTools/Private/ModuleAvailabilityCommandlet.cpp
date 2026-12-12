@@ -163,7 +163,7 @@ int32 UModuleAvailabilityCommandlet::Main(const FString& Params)
 
 	UE_LOG(LogModuleAvailability, Display,
 		TEXT("Found %d plugin descriptors across %d roots; resolving %d platforms x %d target types"),
-		DescriptorPaths.Num(), Roots.Num(), Platforms.Num(), UE_ARRAY_COUNT(TargetKinds));
+		DescriptorPaths.Num(), Roots.Num(), Platforms.Num(), static_cast<int32>(UE_ARRAY_COUNT(TargetKinds)));
 
 	TArray<TSharedPtr<FJsonValue>> PluginArray;
 	int32 ModuleCount = 0;

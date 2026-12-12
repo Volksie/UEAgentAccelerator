@@ -1,7 +1,7 @@
 # Running the dump
 
 ```powershell
-.\Invoke-AgentMemoryDump.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+.\Invoke-AgentMemoryDump.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 Or the commandlet directly, which is what the script wraps:

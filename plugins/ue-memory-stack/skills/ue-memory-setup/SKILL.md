@@ -20,7 +20,7 @@ The tools arrive with this plugin. Address them as `${CLAUDE_PLUGIN_ROOT}/script
 ${CLAUDE_PLUGIN_ROOT}/scripts/Initialize-AgentMemoryProject.ps1 -ProjectPath D:\MyGame\MyGame.uproject
 
 # 2. build the editor target, then generate the artefacts
-${CLAUDE_PLUGIN_ROOT}/scripts/Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8 -CompileDbDir D:\MyGame
+${CLAUDE_PLUGIN_ROOT}/scripts/Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine -CompileDbDir D:\MyGame
 ```
 
 Step 1 writes each thing only when it is absent, so a re-run on a set-up tree changes nothing. **Never work around that by deleting a file first**: what it is protecting is somebody's routing table. Two things are not left alone, and the difference matters. A C++ plugin copied from an older version of this plugin is overwritten, because the old source builds and dumps the old format without complaining — and the project needs rebuilding afterwards. A copy that differs at the *same* version is somebody's edit here, so it is reported and kept unless `-Force`.

@@ -34,8 +34,8 @@
     Layer1     the compile database only
 
 .EXAMPLE
-    .\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8 -CompileDbDir D:\MyGame
-    .\Update-MemoryStack.ps1 -ProjectPath D:\A\A.uproject,D:\B\B.uproject -EnginePath C:\UE_5.8 -DryRun
+    .\Update-MemoryStack.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine -CompileDbDir D:\MyGame
+    .\Update-MemoryStack.ps1 -ProjectPath D:\A\A.uproject,D:\B\B.uproject -EnginePath C:\UnrealEngine -DryRun
 
     A tree whose projects sit in subfolders, with the docs a level above them, wants both
     directory arguments spelled out:

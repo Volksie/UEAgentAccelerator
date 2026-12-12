@@ -15,12 +15,12 @@ Two pieces: a compile database written by UnrealBuildTool, and clangd indexing i
 ## 1. Generate the compile database
 
 ```powershell
-.\New-CompileDatabase.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+.\New-CompileDatabase.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 Add `-IncludeEngine` if you want symbol queries to reach engine types rather than stopping at your own code. That's a much bigger index and it's usually worth it.
 
-Two bits of folklore that are false on 5.8, read out of *GenerateClangDatabase.cs* rather than off a forum:
+Two bits of folklore that are false on 5.8 and 5.9 (5.9 changed only its licence header), read out of *GenerateClangDatabase.cs* rather than off a forum:
 
 - It sets `bForceAddGeneratedCodeIncludePath`, so the long standing complaint that the database omits the generated header directories is fixed.
 - It uses a separate intermediate environment and disables unity and PCH, so it shouldn't clobber your normal build.
@@ -32,7 +32,7 @@ Regenerate the database after any *.Build.cs* or module change.
 **Several projects sharing one engine go in one invocation, not one each.** Pass them all and give it somewhere to write:
 
 ```powershell
-.\New-CompileDatabase.ps1 -ProjectPath D:\Work\A\A.uproject,D:\Work\B\B.uproject -EnginePath C:\UE_5.8 -OutputDir D:\Work\.clangd-db
+.\New-CompileDatabase.ps1 -ProjectPath D:\Work\A\A.uproject,D:\Work\B\B.uproject -EnginePath C:\UnrealEngine -OutputDir D:\Work\.clangd-db
 ```
 
 That matters more than it looks. UnrealBuildTool accumulates repeatable target arguments and can describe several targets in one database, resolving shared engine files once. Generating a database per project and concatenating them by hand leaves several entries for the same shared engine file, and whichever was merged first wins. It is correct only for as long as your targets happen to agree on the flags for shared code, and the first one that does not is resolved silently in favour of whoever merged first.
@@ -285,8 +285,8 @@ The template routing table names a C# server for `.Build.cs` and UBT questions, 
 
 ```yaml
 ls_additional_workspace_folders:
-  - "C:/UE_5.8/Engine/Source/Programs/UnrealBuildTool"
-  - "C:/UE_5.8/Engine/Source/Programs/AutomationTool"
+  - "C:/UnrealEngine/Engine/Source/Programs/UnrealBuildTool"
+  - "C:/UnrealEngine/Engine/Source/Programs/AutomationTool"
 ```
 
 **Registering a folder is not the same as indexing it.** A folder listed here is searched; whether it is *indexed* depends on the language server being enabled and started. We ran for a while with these registered and no `csharp` server, and `find_symbol` on a UBT class returned nothing at all — which reads as "that class does not exist" rather than "nothing is indexing C#".

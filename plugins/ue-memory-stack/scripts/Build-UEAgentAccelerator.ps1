@@ -11,7 +11,7 @@
     one project and dumping another writes old format files, reports success and exits 0.
 
 .EXAMPLE
-    .\Build-UEAgentAccelerator.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UE_5.8
+    .\Build-UEAgentAccelerator.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UnrealEngine
 #>
 [CmdletBinding()]
 param(
@@ -136,6 +136,10 @@ if (-not $Target) {
 
 $ubt = Join-Path $EnginePath 'Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.exe'
 if (-not (Test-Path $ubt)) { throw "UnrealBuildTool.exe not found at $ubt." }
+
+# The engine's own .NET, not the newest one installed. See Use-EngineDotNet in Common.ps1.
+$dotnet = Use-EngineDotNet -EnginePath $EnginePath
+if ($dotnet) { Write-Host ".NET: $dotnet" }
 
 # Important: don't wrap this in 2>&1. On PowerShell 5.1, redirecting a native executable's stderr
 # wraps each line in an ErrorRecord and corrupts $?, so a build that succeeded is reported as

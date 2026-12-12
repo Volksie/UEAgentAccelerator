@@ -15,7 +15,7 @@
     them alone.
 
 .EXAMPLE
-    .\New-CompileDatabase.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UE_5.8
+    .\New-CompileDatabase.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UnrealEngine
 #>
 [CmdletBinding()]
 param(
@@ -69,6 +69,10 @@ if (-not $OutputDir) {
 
 $ubt = Join-Path $EnginePath 'Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.exe'
 if (-not (Test-Path $ubt)) { throw "UnrealBuildTool.exe not found at $ubt." }
+
+# The engine's own .NET, not the newest one installed. See Use-EngineDotNet in Common.ps1.
+$dotnet = Use-EngineDotNet -EnginePath $EnginePath
+if ($dotnet) { Write-Host ".NET: $dotnet" }
 
 # UBT does not create the output directory, and it finds that out only after it has resolved every
 # target and filtered every compile action. On a multi project run with -IncludeEngine that is about

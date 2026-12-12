@@ -14,7 +14,7 @@
                     but we could not find the class".
 
 .EXAMPLE
-    .\Invoke-AgentMemoryDump.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UE_5.8
+    .\Invoke-AgentMemoryDump.ps1 -ProjectPath D:\Game\Game.uproject -EnginePath D:\UnrealEngine
 #>
 [CmdletBinding()]
 param(

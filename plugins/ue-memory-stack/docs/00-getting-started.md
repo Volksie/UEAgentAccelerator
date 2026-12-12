@@ -8,7 +8,7 @@ Every command below addresses the plugin as `${CLAUDE_PLUGIN_ROOT}`, which is th
 
 | | Why |
 |---|---|
-| Unreal Engine 5.8 or later, installed or source built | The dump runs as a commandlet inside the editor |
+| Unreal Engine 5.8 or later (in use on 5.9), installed or source built | The dump runs as a commandlet inside the editor |
 | A C++ Unreal project that builds | The plugin walks your reflected classes, so there have to be some |
 | Visual Studio with the C++ toolchain | To build the editor target |
 | PowerShell 5.1 or later | The scripts. Nothing here needs PowerShell 7 |
@@ -59,7 +59,7 @@ That writes the project-side half of the stack: the C++ plugin into *MyGame\Plug
 ## 3. Build your editor target
 
 ```powershell
-${CLAUDE_PLUGIN_ROOT}/scripts/Build-UEAgentAccelerator.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+${CLAUDE_PLUGIN_ROOT}/scripts/Build-UEAgentAccelerator.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 `-EnginePath` is the engine root, the folder containing *Engine\Binaries*. On a source built engine that's the folder holding *Engine*, not the *Engine* folder itself.
@@ -73,7 +73,7 @@ When it finishes it checks that the plugin DLL is actually newer than the plugin
 ## 4. Run the dump
 
 ```powershell
-${CLAUDE_PLUGIN_ROOT}/scripts/Invoke-AgentMemoryDump.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+${CLAUDE_PLUGIN_ROOT}/scripts/Invoke-AgentMemoryDump.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 Seven seconds or so of editor startup, then it writes. A large project takes a few minutes, almost all of it the Blueprint graph walk. For scale: 96 modules, 967 classes and 611 Blueprints took three minutes and produced 1,383 files.
@@ -157,7 +157,7 @@ Anything you pass explicitly still wins, and a project whose *.uproject* is not 
 Symbol queries, so the agent can ask for definitions and references and get compiler grounded answers rather than text matches.
 
 ```powershell
-${CLAUDE_PLUGIN_ROOT}/scripts/New-CompileDatabase.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UE_5.8
+${CLAUDE_PLUGIN_ROOT}/scripts/New-CompileDatabase.ps1 -ProjectPath D:\MyGame\MyGame.uproject -EnginePath C:\UnrealEngine
 ```
 
 Then install Serena and point it at your tree. `/ue-memory-stack:serena-setup` installs the build whose fixes Layer 1 needs on an engine tree, and *05-serena-clangd.md* covers the rest — more usefully, it covers the several ways Layer 1 comes up looking healthy while being bound to the wrong thing.
@@ -173,8 +173,8 @@ The repository this plugin comes from has *seed/AccelDemo*: a deliberately tiny 
 It isn't shipped inside the plugin, so this one does need the repository. If you have it:
 
 ```powershell
-${CLAUDE_PLUGIN_ROOT}/scripts/Build-UEAgentAccelerator.ps1 -ProjectPath <repo>\seed\AccelDemo\AccelDemo.uproject -EnginePath C:\UE_5.8
-${CLAUDE_PLUGIN_ROOT}/scripts/Invoke-AgentMemoryDump.ps1  -ProjectPath <repo>\seed\AccelDemo\AccelDemo.uproject -EnginePath C:\UE_5.8
+${CLAUDE_PLUGIN_ROOT}/scripts/Build-UEAgentAccelerator.ps1 -ProjectPath <repo>\seed\AccelDemo\AccelDemo.uproject -EnginePath C:\UnrealEngine
+${CLAUDE_PLUGIN_ROOT}/scripts/Invoke-AgentMemoryDump.ps1  -ProjectPath <repo>\seed\AccelDemo\AccelDemo.uproject -EnginePath C:\UnrealEngine
 ```
 
 It already has the plugin enabled through a relative path, so there's no setup step. Compare what lands in *seed/AccelDemo/Docs/AgentMemory* against the copy in *examples/*. They should match.
